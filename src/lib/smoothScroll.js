@@ -13,7 +13,9 @@ export function startSmoothScroll() {
   if (!desktop || reduced) return null;
   import('lenis').then(({ default: Lenis }) => {
     if (lenis || stopped) return;
+    const y = window.scrollY; // Lenis arrive après coup : il reprend la position actuelle (ancre, retour arrière).
     lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1 });
+    if (y) lenis.scrollTo(y, { immediate: true, force: true });
     lenis.on('scroll', ScrollTrigger.update);
     tick = (time) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);

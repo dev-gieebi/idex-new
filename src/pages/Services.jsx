@@ -7,6 +7,7 @@ import SplitTitle from '../components/motion/SplitTitle';
 import Reveal from '../components/motion/Reveal';
 import Constellation from '../components/scenes/Constellation';
 import PoleScene, { FOND_DU_POLE } from '../components/scenes/PoleScene';
+import ServiceIllustration from '../components/scenes/ServiceIllustration';
 import Button, { Arrow } from '../components/ui/Button';
 import Tabs from '../components/ui/Tabs';
 import SearchField from '../components/ui/SearchField';
@@ -99,7 +100,8 @@ function Chapitre({ pole }) {
           <ul className={s.list}>
             {services.map((sv) => (
               <Reveal as="li" key={sv.slug}>
-                <Link to={`/services/${sv.slug}`}>
+                <Link to={`/services/${sv.slug}`} className="illu-hover">
+                  <span className={s.thumb}><ServiceIllustration slug={sv.slug} still /></span>
                   <b>{sv.nom}</b>
                   <span>{sv.description}</span>
                   <small>{sv.repere}</small>
@@ -173,7 +175,10 @@ function Catalogue() {
                   <Link to={`/contact?service=${sv.slug}`}>Demander un devis pour ce service</Link>
                   <Link to={`/services/${sv.slug}`}>Voir la fiche</Link>
                 </div>
-                <ul>{sv.points.map((x) => <li key={x}>{x}</li>)}</ul>
+                <div>
+                  <span className={s.catArt}><ServiceIllustration slug={sv.slug} /></span>
+                  <ul>{sv.points.map((x) => <li key={x}>{x}</li>)}</ul>
+                </div>
               </AccordionItem>
             ))}
           </Accordion>

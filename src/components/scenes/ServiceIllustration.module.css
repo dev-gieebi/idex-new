@@ -1,0 +1,44 @@
+.illu { display: block; width: 100%; height: 100%; }
+
+/* Va-et-vient (loupe, curseur, badge, papier…) */
+.float { animation: float var(--t, 3s) var(--ease-io) infinite alternate; }
+@keyframes float { to { transform: translate(var(--dx, 0px), var(--dy, 0px)); } }
+
+/* Trajet en boucle (ligne d'inventaire, paquets réseau, avion) */
+.run { animation: run var(--t, 3s) linear infinite; }
+@keyframes run {
+  0% { transform: translate(0, 0); opacity: 0; }
+  12%, 82% { opacity: 1; }
+  100% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; }
+}
+
+/* Engrenages */
+.spin, .spinBack { transform-box: fill-box; transform-origin: center; animation: spin 9s linear infinite; }
+.spinBack { animation-direction: reverse; animation-duration: 6s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Balancier (aiguille, clé, caméra, baguette) : origine donnée en unités du dessin */
+.swing { animation: swing var(--t, 3s) var(--ease-io) infinite alternate; }
+@keyframes swing { from { transform: rotate(0deg); } to { transform: rotate(var(--a, 20deg)); } }
+
+/* Barre qui se remplit (mise à jour, planning) */
+.grow { transform-box: fill-box; transform-origin: left center; animation: grow var(--t, 3s) var(--ease) infinite; }
+@keyframes grow { 0% { transform: scaleX(0); } 70%, 100% { transform: scaleX(1); } }
+
+/* Égaliseur et bouton lecture */
+.eq { animation: eq var(--t, 1s) ease-in-out infinite alternate; }
+@keyframes eq { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+.pulse { animation: pulse var(--t, 2s) ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.12); } }
+
+/* Voyants */
+.blink { animation: blink var(--t, 1.6s) steps(1, end) infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+
+/* Vignettes : figées, animées au survol ou au focus de la ligne. */
+.still * { animation-play-state: paused !important; }
+:global(.illu-hover):hover .still *, :global(.illu-hover):focus-visible .still * { animation-play-state: running !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .illu * { animation: none !important; }
+}

@@ -3,7 +3,7 @@ import Seo from '../components/layout/Seo';
 import SplitTitle from '../components/motion/SplitTitle';
 import Reveal from '../components/motion/Reveal';
 import ProgressLine from '../components/motion/ProgressLine';
-import ServiceArt from '../components/scenes/ServiceArt';
+import ServiceIllustration from '../components/scenes/ServiceIllustration';
 import ProjectArt from '../components/scenes/ProjectArt';
 import { FOND_DU_POLE } from '../components/scenes/PoleScene';
 import Button, { Arrow } from '../components/ui/Button';
@@ -37,7 +37,7 @@ export default function ServiceDetail() {
               <p className={s.repere}>{service.repere}</p>
             </Reveal>
           </div>
-          <Reveal d={3} auto><ServiceArt service={service} /></Reveal>
+          <Reveal d={3} auto className={s.art}><ServiceIllustration slug={slug} /></Reveal>
         </div>
       </section>
 

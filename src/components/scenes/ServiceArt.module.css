@@ -1,3 +1,0 @@
-.art { position: relative; border-radius: var(--r-block); padding: clamp(18px, 3vw, 40px); }
-.badge { position: absolute; left: clamp(14px, 2vw, 26px); bottom: clamp(14px, 2vw, 26px); width: clamp(72px, 8vw, 104px); height: clamp(72px, 8vw, 104px); border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; }
-.badge svg { width: 56%; height: 56%; }

@@ -22,6 +22,37 @@ function focusTitle() {
   h1.focus({ preventScroll: true });
 }
 
+/**
+ * Va à l'ancre une fois la mise en page stable : pendant l'hydratation et le chargement
+ * des polices, la section peut mesurer 0 px ou se déplacer.
+ */
+function scrollToHashWhenReady(hash, tries = 240, last = null, stable = 0) {
+  const el = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  const pos = Math.round(r.top + window.scrollY);
+  const ok = r.height > 0 && pos === last;
+  if (ok && stable >= 6) { scrollToHash(hash); keepAnchor(el); return; }
+  if (tries > 0) requestAnimationFrame(() => scrollToHashWhenReady(hash, tries - 1, pos, ok ? stable + 1 : 0));
+  else scrollToHash(hash);
+}
+
+/** Pendant ~1,5 s, recale l'ancre si la mise en page bouge encore ; s'arrête dès que la personne défile. */
+function keepAnchor(el) {
+  let frames = 90;
+  let user = false;
+  const stop = () => { user = true; };
+  const evs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+  evs.forEach((e) => window.addEventListener(e, stop, { passive: true, once: true }));
+  const tick = () => {
+    if (user || frames-- <= 0) { evs.forEach((e) => window.removeEventListener(e, stop)); return; }
+    const top = el.getBoundingClientRect().top;
+    if (Math.abs(top - 90) > 4) scrollToHash(`#${el.id}`);
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
 function scrollToHash(hash) {
   if (!hash) return false;
   const el = document.getElementById(decodeURIComponent(hash.slice(1)));
@@ -48,8 +79,13 @@ export default function App() {
       if (a) preloadRoute(new URL(a.href).pathname).catch(() => {});
     };
     for (const ev of ['pointerover', 'focusin', 'touchstart']) document.addEventListener(ev, intent, { passive: true });
-    if (location.hash) requestAnimationFrame(() => scrollToHash(location.hash));
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    // Ancre dans l'adresse (ex. /services#infogerance) : on y va une fois la police chargée et les déclencheurs recalculés.
+    const hash = location.hash;
+    if (hash) scrollToHashWhenReady(hash);
+    (document.fonts?.ready ?? Promise.resolve()).then(() => {
+      ScrollTrigger.refresh();
+      if (hash && window.location.hash === hash) scrollToHashWhenReady(hash);
+    });
     return () => {
       stopSmoothScroll();
       for (const ev of ['pointerover', 'focusin', 'touchstart']) document.removeEventListener(ev, intent);

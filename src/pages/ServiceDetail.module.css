@@ -41,3 +41,4 @@
   .voisins span { grid-row: 2; }
   .voisins svg { grid-area: 1 / 2 / 3; }
 }
+.art { border-radius: var(--r-block); overflow: hidden; aspect-ratio: 4 / 3; }
