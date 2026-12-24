@@ -1,5 +1,6 @@
 // Données de la section 12 et descriptions du code validé (constante P de l'annexe).
 // `services` ne liste que les prestations citées dans la description.
+// TODO(IDEX) : confirmer le rattachement d’AGPS, Tivoli / Rivoli et DSV Immo au service « Gestion du parc informatique et télécom ».
 export const CATEGORIES = ['Tous', 'Infogérance', 'Développement', 'Sites web'];
 
 export const PROJETS = [

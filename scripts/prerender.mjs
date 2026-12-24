@@ -13,8 +13,32 @@ const template = readFileSync(join(dist, 'index.html'), 'utf8')
   .replace('<!--head-->', `<link rel="preload" href="/assets/${font}" as="font" type="font/woff2" crossorigin>
     <!--head-->`);
 
+// CSS et JS de la page (chargée à la demande) : ajoutés au <head> pour un premier affichage complet.
+const manifest = JSON.parse(readFileSync(join(dist, '.vite', 'manifest.json'), 'utf8'));
+const PAGE_FILE = [
+  [/^\/$/, 'Accueil'], [/^\/services$/, 'Services'], [/^\/services\/.+/, 'ServiceDetail'],
+  [/^\/realisations$/, 'Realisations'], [/^\/realisations\/.+/, 'ProjetDetail'], [/^\/a-propos$/, 'APropos'],
+  [/^\/contact$/, 'Contact'], [/^\/mentions-legales$/, 'MentionsLegales'], [/^\/confidentialite$/, 'Confidentialite'], [/.*/, 'NotFound'],
+];
+const assetsFor = (url) => {
+  const name = PAGE_FILE.find(([re]) => re.test(url))[1];
+  const key = `src/pages/${name}.jsx`;
+  const css = new Set(); const js = new Set(); const seen = new Set();
+  const walk = (k) => {
+    const e = manifest[k];
+    if (!e || seen.has(k) || e.isEntry) return;
+    seen.add(k);
+    if (e.file.endsWith('.js')) js.add(e.file);
+    (e.css || []).forEach((c) => css.add(c));
+    (e.imports || []).forEach(walk);
+  };
+  walk(key);
+  return [...[...css].map((c) => `<link rel="stylesheet" href="/${c}">`), ...[...js].map((f) => `<link rel="modulepreload" href="/${f}">`)].join('\n    ');
+};
+
 const page = async (url) => template
   .replace('<!--head-->', headHtml(url))
+  .replace('</head>', `  ${assetsFor(url)}\n  </head>`)
   .replace('<!--app-->', await render(url));
 
 for (const url of ALL_PATHS) {
@@ -31,4 +55,5 @@ writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
 
 rmSync(ssr, { recursive: true, force: true });
+rmSync(join(dist, '.vite'), { recursive: true, force: true });
 console.log(`Pré-rendu : ${ALL_PATHS.length} pages + 404.html, sitemap.xml, robots.txt`);

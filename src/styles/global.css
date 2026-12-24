@@ -61,8 +61,8 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 }
 
 /* Ouvertures : la même animation, lancée au chargement en CSS (sans attendre le JavaScript). */
-.js [data-s].auto .w > i { transform: none; animation: wIn 1s var(--ease) both; animation-delay: calc(var(--i) * 55ms + .15s); }
-.js [data-r].auto { opacity: 1; transform: none; animation: rIn .9s var(--ease) both; animation-delay: calc(var(--d, 0) * 80ms + .15s); }
+.js [data-s].auto .w > i { transform: none; animation: wIn 1s var(--ease) both; animation-delay: calc(var(--i) * 55ms + .05s); }
+.js [data-r].auto { opacity: 1; transform: none; animation: rIn .9s var(--ease) both; animation-delay: calc(var(--d, 0) * 80ms + .05s); }
 @keyframes wIn { from { transform: translateY(118%) rotate(5deg); } }
 @keyframes rIn { from { opacity: 0; transform: translateY(36px); } }
 

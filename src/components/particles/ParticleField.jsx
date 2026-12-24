@@ -34,13 +34,25 @@ export default function ParticleField({ shapes, getProgress, layout = HERO_LAYOU
     let stop = null;
     const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
     const cancel = window.cancelIdleCallback || clearTimeout;
-    const id = idle(() => { stop = boot(); }, { timeout: 900 });
-    return () => { cancel(id); stop?.(); };
+    let alive = true;
+    let id;
+    const list = shapes.length > 1 ? shapes : [shapes[0], shapes[0]];
+    const N = window.innerWidth <= 860 ? 5200 : 11000;
+    const clouds = [];
+    const step = () => {
+      if (!alive) return;
+      if (clouds.length < list.length) {
+        clouds.push(cloud(list[clouds.length], N));
+        id = idle(step, { timeout: 400 });
+      } else stop = boot(clouds, N);
+    };
+    id = idle(step, { timeout: 900 });
+    return () => { alive = false; cancel(id); stop?.(); };
     // shapes et layout sont fixes pour une instance.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  function boot() {
+  function boot(clouds, N) {
     const host = box.current;
     if (!host) return undefined;
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -65,10 +77,8 @@ export default function ParticleField({ shapes, getProgress, layout = HERO_LAYOU
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.remove(); setNoGL(true); return undefined; }
     gl.useProgram(pr); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-    const N = window.innerWidth <= 860 ? 5200 : 11000;
     const mk = (d) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; };
-    const list = shapes.length > 1 ? shapes : [shapes[0], shapes[0]];
-    const bufs = list.map((f) => mk(cloud(f, N)));
+    const bufs = clouds.map((c) => mk(c));
     const rb = mk(Float32Array.from({ length: N * 3 }, Math.random));
     const ri = gl.getAttribLocation(pr, 'r');
     gl.enableVertexAttribArray(ri); gl.vertexAttribPointer(ri, 3, gl.FLOAT, false, 0, 0);
@@ -92,7 +102,7 @@ export default function ParticleField({ shapes, getProgress, layout = HERO_LAYOU
     window.addEventListener('resize', size);
     size();
 
-    const max = list.length - 1;
+    const max = clouds.length - 1;
     const paint = (T, p) => {
       const i = Math.min(max - 1, Math.floor(p)); const f = ss(0.3, 0.88, p - i);
       for (const [k, j] of [['a', i], ['b', i + 1]]) { gl.bindBuffer(gl.ARRAY_BUFFER, bufs[j]); gl.vertexAttribPointer(U[k], 4, gl.FLOAT, false, 0, 0); }

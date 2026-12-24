@@ -19,7 +19,8 @@ function Item({ n, unite = '', libelle, avant = '' }) {
   return (
     <div ref={ref} data-r="">
       <dt>{libelle}</dt>
-      <dd aria-label={`${avant ? 'moins de ' : ''}${n}${unite}`}>
+      <dd>
+        <span className="sr-only">{`${avant ? 'moins de ' : ''}${n}${unite}`}</span>
         {avant ? <span aria-hidden="true" className={s.pre}>{avant}</span> : null}
         {[...n].map((c, k) => (
           <span key={k} className={s.g} aria-hidden="true">

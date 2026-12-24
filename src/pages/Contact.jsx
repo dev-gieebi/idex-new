@@ -153,7 +153,7 @@ function Demande({ defaults }) {
       <section className="band mist" aria-live="polite">
         <div className={`in-w ${s.sent}`}>
           <h2 tabIndex={-1} ref={(el) => el?.focus()}>Votre demande est bien arrivée.</h2>
-          <p className="lead">Nous vous répondons rapidement, en moyenne en moins de 2 h pendant les heures d’ouverture. {status.reference ? `Votre référence : ${status.reference}.` : ''}</p>
+          <p className="lead">Nous vous répondons en moins de 2 h en moyenne. {status.reference ? `Votre référence : ${status.reference}.` : ''}</p>
           <p className="lead">Pour une urgence, appelez le <a href={`tel:${ENTREPRISE.telephoneLien}`}>{ENTREPRISE.telephone}</a>.</p>
         </div>
       </section>

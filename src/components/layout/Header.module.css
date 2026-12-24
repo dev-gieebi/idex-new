@@ -1,6 +1,5 @@
-.top { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: clamp(14px, 2.4vw, 36px); padding: 18px var(--gutter); transition: transform .6s var(--ease), background .4s, padding .4s; }
+.top { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: clamp(14px, 2.4vw, 36px); padding: 18px var(--gutter); transition: background .4s, padding .4s; }
 .top.solid { background: var(--ink); padding-block: 11px; }
-.top.up { transform: translateY(-101%); }
 .lg { margin-right: auto; display: block; color: #d3d8d3; line-height: 0; }
 .lg svg { height: 46px; width: 81px; }
 .bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--lime); transform: scaleX(0); transform-origin: left; }
@@ -11,7 +10,6 @@
 .open .bg i + i { transform: rotate(-45deg); }
 @media (max-width: 860px) {
   .bg { display: block; }
-  .cta { display: none; }
   .lg { position: relative; z-index: 2; }
   .top.open { transform: none; }
 }

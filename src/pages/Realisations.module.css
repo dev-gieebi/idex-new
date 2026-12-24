@@ -43,7 +43,7 @@
 .event:last-child { padding-bottom: 0; }
 .event::before { content: ""; position: absolute; left: calc(-1 * clamp(48px, 6vw, 84px)); top: 8px; width: 25px; height: 25px; border-radius: 50%; background: #fff; border: 3px solid #d5dccd; transition: .5s var(--ease); }
 .event.hit::before { background: var(--lime); border-color: var(--lime); box-shadow: 0 0 0 9px #8cc53a33; }
-.event time { display: block; font-size: clamp(34px, 4.6vw, 68px); font-weight: 750; font-stretch: 112%; letter-spacing: -.04em; line-height: 1.05; opacity: .3; transition: opacity .5s; }
+.event time { display: block; font-size: clamp(34px, 4.6vw, 68px); font-weight: 750; font-stretch: 112%; letter-spacing: -.04em; line-height: 1.05; opacity: .6; transition: opacity .5s; }
 .event.hit time { opacity: 1; }
 .event p { font-size: clamp(18px, 1.5vw, 22px); color: var(--mute); margin-top: 8px; max-width: 40ch; }
 @media (prefers-reduced-motion: reduce) { .event time { opacity: 1; } }

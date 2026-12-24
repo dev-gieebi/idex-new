@@ -1,4 +1,4 @@
-import { StrictMode } from 'react';
+import { StrictMode, startTransition } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import '@fontsource-variable/archivo/wdth.css';
@@ -20,6 +20,7 @@ const app = (
 
 // Pages pré-rendues : on charge d'abord le code de la page pour hydrater sans clignotement.
 preloadRoute(window.location.pathname).finally(() => {
-  if (root.hasChildNodes()) hydrateRoot(root, app);
+  // Hydratation interruptible : le navigateur reste réactif pendant qu'elle se fait.
+  if (root.hasChildNodes()) startTransition(() => { hydrateRoot(root, app); });
   else createRoot(root).render(app);
 });
