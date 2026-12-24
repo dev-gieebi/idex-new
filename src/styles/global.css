@@ -70,3 +70,7 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 .js [data-r] .trace { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s var(--ease); transition-delay: calc(var(--d, 0) * 80ms + .25s); }
 .js [data-r].on .trace, .js [data-r].auto .trace { stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: reduce) { .js [data-r] .trace { stroke-dashoffset: 0; } }
+
+/* Après une navigation (rideau) : l'ouverture de la page attend que le rideau se retire. */
+.js.nav [data-s].auto .w > i { animation-delay: calc(var(--i) * 55ms + .42s); }
+.js.nav [data-r].auto { animation-delay: calc(var(--d, 0) * 80ms + .42s); }

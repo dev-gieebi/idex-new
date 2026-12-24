@@ -97,3 +97,13 @@ export function headHtml(pathname) {
     m.jsonld ? `<script type="application/ld+json">${JSON.stringify(m.jsonld).replace(/</g, '\\u003c')}</script>` : '',
   ].filter(Boolean).join('\n    ');
 }
+
+/** Nom court de la page, affiché sur le rideau de transition. */
+export function pageLabel(pathname) {
+  const path = pathname.replace(/\/+$/, '') || '/';
+  if (path === '/') return 'Accueil';
+  if (PAGES[path]) return PAGES[path].crumb;
+  if (path.startsWith('/services/') && getService(path.slice(10))) return getService(path.slice(10)).nom;
+  if (path.startsWith('/realisations/') && getProjet(path.slice(14))) return getProjet(path.slice(14)).client;
+  return 'Page introuvable';
+}

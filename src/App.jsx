@@ -4,14 +4,12 @@ import { useLocation, useRoutes } from 'react-router';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import CtaBand from './components/layout/CtaBand';
-import PageTransition, { goClass } from './components/layout/PageTransition';
+import PageTransition from './components/layout/PageTransition';
 import { routes, preloadRoute, SANS_CTA } from './routes';
+import { pageLabel } from './seo';
 import { ScrollTrigger } from './lib/gsap';
 import { scrollToTop, startSmoothScroll, stopSmoothScroll, getLenis } from './lib/smoothScroll';
 import { prefersReducedMotion } from './hooks/useReducedMotion';
-
-// Annexe : l'écran est couvert entre 42 % et 58 % de 1,1 s ; la page change à 500 ms.
-const SWAP_AT = 500;
 
 const sameDoc = (a, b) => a.pathname === b.pathname && a.search === b.search;
 
@@ -118,21 +116,18 @@ export default function App() {
       return () => { cancelled = true; };
     }
 
-    const el = curtain.current;
-    const go = goClass();
-    el.classList.remove(go);
-    el.style.animationPlayState = '';
-    void el.offsetWidth;
-    el.classList.add(go);
-    const end = () => el.classList.remove(go);
-    el.addEventListener('animationend', end, { once: true });
-    const timer = setTimeout(() => {
-      // Si la page n'est pas encore chargée, le rideau reste en place jusqu'à ce qu'elle le soit.
-      el.style.animationPlayState = 'paused';
-      swap().then(() => { el.style.animationPlayState = ''; });
-    }, SWAP_AT);
+    // Rideau : il couvre l'écran pendant que le code de la page se charge, la page change,
+    // puis il se retire et l'ouverture de la nouvelle page s'anime (classe « nav » sur <html>).
+    const c = curtain.current;
+    const loading = preloadRoute(location.pathname).catch(() => {});
+    document.documentElement.classList.add('nav');
+    Promise.all([c.cover(pageLabel(location.pathname)), loading]).then(async () => {
+      if (cancelled) return;
+      await swap();
+      if (!cancelled) c.reveal();
+    });
 
-    return () => { cancelled = true; clearTimeout(timer); el.removeEventListener('animationend', end); };
+    return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.key]);
 
