@@ -1,0 +1,5 @@
+.nf { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 110px var(--gutter) clamp(40px, 6vw, 90px); background: radial-gradient(60vw 44vw at 50% 20%, #1b3a22 0, transparent 70%), var(--ink); overflow: hidden; }
+.cv { position: absolute; inset: 0; }
+.text { position: relative; max-width: var(--max); width: 100%; margin: 0 auto; }
+.h1 { font-size: clamp(32px, 4.6vw, 68px); max-width: 20ch; margin-bottom: 30px; }
+.alt { position: absolute; inset: 14% 0 auto; text-align: center; font-size: clamp(120px, 26vw, 360px); font-weight: 800; font-stretch: 112%; color: var(--lime); line-height: 1; letter-spacing: -.05em; }

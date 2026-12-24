@@ -1,0 +1,11 @@
+.nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.nums > div { border-top: 3px solid var(--ink); padding-top: 18px; display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.nums dt { font-size: 17px; color: #33501a; font-weight: 550; }
+.nums dd { font-size: clamp(48px, 7.4vw, 118px); font-weight: 750; font-stretch: 112%; letter-spacing: -.05em; line-height: 1; display: flex; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+.pre { white-space: pre; }
+.g { height: 1em; overflow: hidden; display: inline-block; }
+.g i { display: block; font-style: normal; transition: transform 1.8s var(--ease); transition-delay: calc(var(--k) * 120ms); }
+.g b { display: block; height: 1em; font-weight: inherit; }
+:global(.on) .g i { transform: translateY(calc(var(--n) * -1em)); }
+@media (prefers-reduced-motion: reduce) { .g i { transform: translateY(calc(var(--n) * -1em)); } }
+@media (max-width: 860px) { .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; } .nums dd { font-size: clamp(48px, 15vw, 90px); } }

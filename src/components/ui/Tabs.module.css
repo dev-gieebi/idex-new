@@ -1,0 +1,6 @@
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tabs button { min-height: 46px; border-radius: 99px; padding: 0 20px; background: none; border: 1.5px solid #0c110e33; font-weight: 600; font-size: 16px; transition: .3s; color: inherit; }
+.tabs button:hover { border-color: currentColor; }
+.tabs button[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); }
+:global(:is(.bg-ink, .bg-ink2, .bg-deep)) .tabs button { border-color: #ffffff40; }
+:global(:is(.bg-ink, .bg-ink2, .bg-deep)) .tabs button[aria-pressed=true] { background: var(--lime); color: var(--ink); border-color: var(--lime); }

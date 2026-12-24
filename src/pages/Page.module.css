@@ -1,0 +1,5 @@
+.prose { max-width: 70ch; }
+.prose h2 { font-size: var(--fs-h3); letter-spacing: -.02em; line-height: 1.15; margin: 48px 0 14px; }
+.prose h2:first-child { margin-top: 0; }
+.prose p { margin-bottom: 1em; }
+.prose a { text-decoration-color: var(--lime-2); text-underline-offset: 4px; text-decoration-thickness: 2px; }

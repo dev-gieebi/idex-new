@@ -1,0 +1,85 @@
+.hero { position: relative; padding: clamp(130px, 13vw, 190px) var(--gutter) clamp(56px, 7vw, 100px); background: radial-gradient(60vw 44vw at 88% 0, #1f4527 0, transparent 70%), var(--ink); overflow: hidden; }
+.h1 { max-width: 12ch; }
+.hero :global(.lead) { margin-top: 26px; }
+.names { margin-top: clamp(40px, 6vw, 90px); display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 2.4vw, 40px); }
+.names a { display: inline-block; font-size: clamp(40px, 7.6vw, 124px); font-weight: 750; font-stretch: 112%; letter-spacing: -.045em; line-height: 1.02; text-decoration: none; color: #fff; transition: color .4s, opacity .4s; padding: .04em 0; }
+.names:hover a { opacity: .35; }
+.names a:hover, .names a:focus-visible { opacity: 1; color: var(--lime); }
+.peek { position: absolute; left: 0; top: 0; width: clamp(220px, 22vw, 320px); aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; pointer-events: none; opacity: 0; transform: scale(.85); transition: opacity .35s, scale .5s var(--ease); z-index: 2; }
+.peekOn { opacity: 1; scale: 1.15; }
+.peek svg { width: 100%; height: 100%; }
+@media (hover: none), (pointer: coarse) { .peek { display: none; } }
+
+/* Galerie horizontale (ordinateur) ; carrousel natif avec scroll-snap (mobile). */
+.gal { background: var(--ink); overflow: clip; }
+.track { position: relative; display: flex; gap: 3vw; padding: clamp(90px, 10vh, 120px) 6vw clamp(40px, 6vh, 70px); width: max-content; }
+.panel { flex: 0 0 70vw; height: min(76vh, 720px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(20px, 3vw, 48px); align-items: stretch; }
+.art { border-radius: var(--r-block); overflow: hidden; }
+.art svg { width: 128%; height: 100%; margin-left: -14%; max-width: none; }
+.meta { display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding-bottom: 8px; }
+.meta h3 { font-size: clamp(34px, 4vw, 64px); letter-spacing: -.035em; line-height: 1; }
+.meta p { color: var(--grey); max-width: 40ch; }
+.sect { font-weight: 600; color: #fff !important; }
+.rep { color: var(--lime) !important; font-weight: 650; }
+.more { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; font-weight: 650; text-decoration: none; color: #fff; align-self: flex-start; border-bottom: 2px solid var(--lime); }
+.more svg { width: 18px; transition: transform .5s var(--ease); }
+.more:hover svg, .more:focus-visible svg { transform: translateX(5px); }
+@media (max-width: 860px), (prefers-reduced-motion: reduce) {
+  .gal { overflow: clip; }
+  .track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); padding: 40px var(--gutter) 64px; gap: 16px; scrollbar-width: thin; }
+  .panel { flex: 0 0 min(84vw, 560px); height: auto; grid-template-columns: minmax(0, 1fr); scroll-snap-align: start; }
+  .art { aspect-ratio: 4 / 3; }
+  .art svg { width: 100%; margin: 0; }
+}
+
+/* Frise */
+.friseGrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); }
+.friseHead { position: sticky; top: 120px; align-self: start; }
+.friseHead :global(.lead) { margin-top: 22px; }
+.frise { position: relative; padding-left: clamp(48px, 6vw, 84px); list-style: none; }
+.rail { position: absolute; left: 11px; top: 10px; bottom: 30px; width: 3px; background: #d5dccd; }
+.fill { position: absolute; inset: 0; background: var(--lime); transform-origin: top; transform: scaleY(0); }
+.event { position: relative; padding-bottom: clamp(64px, 9vw, 130px); }
+.event:last-child { padding-bottom: 0; }
+.event::before { content: ""; position: absolute; left: calc(-1 * clamp(48px, 6vw, 84px)); top: 8px; width: 25px; height: 25px; border-radius: 50%; background: #fff; border: 3px solid #d5dccd; transition: .5s var(--ease); }
+.event.hit::before { background: var(--lime); border-color: var(--lime); box-shadow: 0 0 0 9px #8cc53a33; }
+.event time { display: block; font-size: clamp(34px, 4.6vw, 68px); font-weight: 750; font-stretch: 112%; letter-spacing: -.04em; line-height: 1.05; opacity: .3; transition: opacity .5s; }
+.event.hit time { opacity: 1; }
+.event p { font-size: clamp(18px, 1.5vw, 22px); color: var(--mute); margin-top: 8px; max-width: 40ch; }
+@media (prefers-reduced-motion: reduce) { .event time { opacity: 1; } }
+@media (max-width: 860px) { .friseGrid { grid-template-columns: minmax(0, 1fr); } .friseHead { position: static; } }
+
+/* Carte */
+.mapBand { background: var(--deep); }
+.mapGrid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.mapGrid :global(.lead) { margin: 22px 0 26px; color: #d3dccf; }
+.pays { display: flex; flex-wrap: wrap; gap: 8px; }
+.pays li { padding: 8px 16px; border-radius: 99px; background: var(--lime); color: var(--ink); font-weight: 650; font-size: 16px; }
+@media (max-width: 860px) { .mapGrid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Grille filtrable (annexe : .pj) */
+.gridTitle { margin-bottom: clamp(24px, 3vw, 40px); }
+.tabs { margin-bottom: clamp(28px, 4vw, 56px); }
+.pj { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(36px, 4vw, 64px) clamp(16px, 2vw, 28px); }
+.pj article { grid-column: span 2; }
+.pj article.xl { grid-column: span 3; }
+.card { display: block; text-decoration: none; }
+.im { border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3; margin-bottom: 20px; }
+.xl .im { aspect-ratio: 3 / 2; }
+.im svg { width: 100%; height: 100%; display: block; transition: transform 1s var(--ease); }
+.card:hover .im svg, .card:focus-visible .im svg { transform: scale(1.06); }
+.card p { color: var(--mute); margin: 8px 0 12px; }
+.card small { font-size: 15px; font-weight: 600; color: #3f6414; }
+.card :global(.mv), .card :global(.mv2) { transition: transform 1.4s var(--ease); transform-box: fill-box; transform-origin: center; }
+.card:hover :global(.mv) { transform: translateX(46px); }
+.card:hover :global(.mv2) { transform: rotate(90deg); }
+@media (max-width: 900px) { .pj article, .pj article.xl { grid-column: span 3; } }
+@media (max-width: 600px) { .pj article, .pj article.xl { grid-column: span 6; } }
+
+/* Témoignages, une citation à la fois */
+.quoHead { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: end; margin-bottom: clamp(40px, 6vw, 90px); }
+.quoHead h2 { max-width: 14ch; }
+.quote blockquote { font-size: clamp(28px, 4.2vw, 64px); font-weight: 650; font-stretch: 106%; letter-spacing: -.03em; line-height: 1.15; max-width: 26ch; }
+.quote figcaption { margin-top: clamp(28px, 4vw, 48px); font-size: 19px; color: #d3dccf; }
+.quote figcaption b { color: #fff; }
+.quote figcaption span { display: block; margin-top: 6px; font-size: 15px; color: var(--grey); }

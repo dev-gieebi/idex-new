@@ -1,0 +1,6 @@
+.sec { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 110px var(--gutter) clamp(40px, 6vw, 80px); background: radial-gradient(60vw 44vw at 88% 0, #1f4527 0, transparent 70%), var(--ink); overflow: hidden; }
+.name { font-size: clamp(30px, 9vw, 160px); line-height: .98; letter-spacing: -.045em; max-width: none; }
+.line { display: block; white-space: nowrap; }
+.k { display: inline-block; color: var(--lime); will-change: transform; }
+.r { display: inline-block; color: #fff; }
+.phrase { margin-top: clamp(22px, 3vw, 40px); color: #ccd5cc; max-width: 46ch; }

@@ -1,0 +1,9 @@
+.input { width: 100%; min-height: 52px; border-radius: var(--r-field); border: 1.5px solid #0c110e40; background: #fff; color: var(--ink); padding: 0 18px; font-size: 16px; }
+.input:focus { outline: 3px solid var(--lime); outline-offset: 0; border-color: var(--ink); }
+.field { display: grid; gap: 8px; }
+.field label { font-weight: 600; font-size: 16px; }
+.opt { font-weight: 400; color: var(--mute); }
+.hint { font-size: 15px; color: var(--mute); }
+textarea.input { padding-block: 14px; min-height: 150px; resize: vertical; line-height: 1.5; }
+.input[aria-invalid] { border-color: #b3261e; }
+.err { color: #b3261e; font-size: 15px; font-weight: 600; }

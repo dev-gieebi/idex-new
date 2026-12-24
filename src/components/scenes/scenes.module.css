@@ -1,0 +1,3 @@
+.scene { width: 100%; height: auto; display: block; }
+.blink { animation: blink 2.4s steps(1, end) infinite; animation-delay: var(--b, 0s); }
+@keyframes blink { 0%, 72% { opacity: 1; } 76%, 84% { opacity: .25; } 88% { opacity: 1; } }

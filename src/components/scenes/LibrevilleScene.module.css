@@ -1,0 +1,2 @@
+.pano { position: relative; overflow: hidden; border-radius: var(--r-block); }
+.pano svg { width: 100%; height: clamp(280px, 42vw, 560px); display: block; }

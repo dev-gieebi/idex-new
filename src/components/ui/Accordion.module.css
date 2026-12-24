@@ -1,0 +1,24 @@
+.item { border-top: 1.5px solid #0c110e22; }
+.item:last-child { border-bottom: 1.5px solid #0c110e22; }
+.item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) 48px; gap: 20px; align-items: center; padding: clamp(16px, 1.9vw, 26px) 0; transition: padding .5s var(--ease); }
+.item summary::-webkit-details-marker { display: none; }
+.item summary:hover { padding-left: 16px; }
+.item summary b { font-size: clamp(22px, 2.6vw, 38px); font-weight: 700; font-stretch: 112%; letter-spacing: -.03em; line-height: 1.1; }
+.item summary span { color: var(--mute); font-size: 16px; }
+.item summary i { width: 48px; height: 48px; border-radius: 50%; background: var(--mist); position: relative; transition: .5s var(--ease); }
+.item summary i::before, .item summary i::after { content: ""; position: absolute; left: 16px; right: 16px; top: 23px; height: 2.5px; background: var(--ink); }
+.item summary i::after { transform: rotate(90deg); transition: .5s var(--ease); }
+.item[open] summary i { background: var(--lime); transform: rotate(180deg); }
+.item[open] summary i::after { transform: none; }
+.bd { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(24px, 5vw, 72px); padding: 6px 0 36px; animation: op .6s var(--ease); }
+@keyframes op { from { opacity: 0; transform: translateY(-14px); } }
+.bd p { font-size: 19px; color: var(--mute); margin-bottom: 20px; }
+.bd li { padding: 9px 0 9px 28px; position: relative; font-weight: 550; }
+.bd li::before { content: ""; position: absolute; left: 0; top: 16px; width: 12px; height: 12px; border-radius: 50%; background: var(--lime); }
+.bd a { font-weight: 650; text-underline-offset: 5px; text-decoration-color: var(--lime); text-decoration-thickness: 3px; display: inline-block; padding: 10px 0; margin-right: 24px; }
+@media (max-width: 760px) {
+  .bd { grid-template-columns: minmax(0, 1fr); }
+  .item summary { grid-template-columns: minmax(0, 1fr) 48px; gap: 4px 12px; }
+  .item summary span { grid-row: 2; }
+  .item summary i { grid-area: 1 / 2 / 3; }
+}

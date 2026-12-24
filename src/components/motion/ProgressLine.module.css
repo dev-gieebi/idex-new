@@ -1,0 +1,15 @@
+.st { position: relative; padding-left: clamp(44px, 6vw, 84px); list-style: none; }
+.st::before, .st::after { content: ""; position: absolute; left: 11px; top: 12px; bottom: 90px; width: 3px; background: #2a352c; }
+.st::after { background: var(--lime); transform: scaleY(var(--y, 0)); transform-origin: top; }
+.st li { padding: 0 0 clamp(56px, 8vw, 120px); position: relative; }
+.st li::before { content: ""; position: absolute; z-index: 1; left: calc(-1 * clamp(44px, 6vw, 84px)); top: 6px; width: 25px; height: 25px; border-radius: 50%; background: var(--ink); border: 3px solid #2a352c; transition: .5s var(--ease); }
+.st li.hit::before { background: var(--lime); border-color: var(--lime); box-shadow: 0 0 0 9px #8cc53a33; }
+.st h3 { font-size: clamp(30px, 4vw, 58px); margin-bottom: 12px; opacity: .35; transition: opacity .5s; }
+.st li.hit h3 { opacity: 1; }
+.st li:last-child { padding-bottom: 20px; }
+.st p { color: var(--grey); font-size: 19px; }
+:global(:is(.light, .mist, .bg-white, .bg-mist)) .st p { color: var(--mute); }
+:global(:is(.light, .mist, .bg-white, .bg-mist)) .st::before { background: #d5dccd; }
+:global(:is(.light, .mist, .bg-white, .bg-mist)) .st li::before { background: #fff; border-color: #d5dccd; }
+:global(:is(.light, .mist, .bg-white, .bg-mist)) .st li.hit::before { background: var(--lime); border-color: var(--lime); }
+@media (prefers-reduced-motion: reduce) { .st::after { transform: none; } .st h3 { opacity: 1; } }

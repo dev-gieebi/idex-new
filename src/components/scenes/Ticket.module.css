@@ -1,0 +1,15 @@
+.ticket { position: relative; overflow: hidden; background: #fff; color: var(--ink); border-radius: 22px; padding: 26px 26px 30px; --hole: 14px;
+  -webkit-mask: radial-gradient(circle var(--hole) at 0 118px, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--hole) at 100% 118px, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle var(--hole) at 0 118px, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--hole) at 100% 118px, #0000 98%, #000) right / 51% 100% no-repeat; }
+.top { display: flex; gap: 16px; align-items: center; height: 76px; }
+.mark { width: 52px; height: 60px; fill: var(--lime); flex: none; }
+.t { font-size: 22px; font-weight: 750; font-stretch: 112%; letter-spacing: -.02em; line-height: 1.1; }
+.ref { font-size: 14px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.perf { margin: 14px 0 18px; border-top: 2.5px dashed #c9d3c0; }
+.rows div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid #0c110e14; }
+.rows dt { font-size: 14px; color: var(--mute); }
+.rows dd { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.blank { display: inline-block; width: 60%; height: 10px; border-radius: 5px; background: #eef2e8; vertical-align: middle; }
+.filled dd { animation: fill .5s var(--ease); }
+@keyframes fill { from { opacity: 0; transform: translateX(-8px); } }
+.stamp { position: absolute; right: 26px; bottom: 34px; padding: 6px 22px; border: 5px solid var(--lime-2); color: var(--lime-2); border-radius: 12px; font-size: 40px; font-weight: 800; font-stretch: 112%; letter-spacing: .02em; transform: rotate(-12deg) scale(1.6); opacity: 0; pointer-events: none; }

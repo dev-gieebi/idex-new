@@ -1,0 +1,72 @@
+/* Styles communs, portés du code validé (annexe). */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: dark; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  margin: 0; background: var(--ink); color: var(--white);
+  font: 400 var(--fs-body)/1.55 var(--font);
+  overflow-x: clip; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, dl, dd, blockquote, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-weight: 750; font-stretch: 112%; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+h1, .h1 { font-size: var(--fs-h1); }
+h2, .h2 { font-size: var(--fs-h2); }
+h3, .h3 { font-size: var(--fs-h3); letter-spacing: -.02em; line-height: 1.15; }
+a { color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img, svg, canvas { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+:is(.bg-lime, .cta) :focus-visible { outline-color: var(--ink); }
+
+/* Aplats */
+.band { padding: var(--section-y) var(--gutter); }
+.in-w { max-width: var(--max); margin-inline: auto; }
+.light, .bg-white { background: var(--white); color: var(--ink); }
+.mist, .bg-mist { background: var(--mist); color: var(--ink); }
+.bg-ink { background: var(--ink); color: var(--white); }
+.bg-ink2 { background: var(--ink-2); color: var(--white); }
+.bg-lime { background: var(--lime); color: var(--ink); }
+.bg-deep { background: var(--deep); color: var(--white); }
+
+.lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--grey); max-width: 58ch; }
+:is(.light, .mist, .bg-white, .bg-mist) .lead { color: var(--mute); }
+.bg-lime .lead { color: var(--ink); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Titres découpés en mots et apparitions (annexe : [data-s] et [data-r]) */
+.w { display: inline-block; overflow: hidden; padding: .12em .05em .16em; margin: -.12em -.05em -.16em; vertical-align: top; }
+.w > i { display: inline-block; font-style: normal; transition: transform 1s var(--ease); transition-delay: calc(var(--i) * 55ms); }
+.js [data-s]:not(.on) .w > i { transform: translateY(118%) rotate(5deg); }
+.js [data-r] { transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--d, 0) * 80ms); }
+.js [data-r]:not(.on) { opacity: 0; transform: translateY(36px); }
+
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: fixed; left: 16px; top: -80px; background: var(--lime); color: var(--ink); padding: 12px 18px; z-index: 99; font-weight: 650; }
+.skip:focus { top: 16px; }
+main:focus, [tabindex="-1"]:focus { outline: none; }
+
+/* Ouverture simple des pages légales et 404 (annexe : .ph) */
+.ph { padding: clamp(150px, 17vw, 250px) var(--gutter) clamp(48px, 6vw, 90px); background: radial-gradient(60vw 44vw at 88% 0, #1f4527 0, transparent 70%), var(--ink); position: relative; overflow: hidden; }
+.ph h1 { max-width: 12ch; position: relative; }
+.ph .lead { margin-top: 26px; position: relative; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js [data-r]:not(.on) { opacity: 1; transform: none; }
+  .js [data-s]:not(.on) .w > i { transform: none; }
+}
+
+/* Ouvertures : la même animation, lancée au chargement en CSS (sans attendre le JavaScript). */
+.js [data-s].auto .w > i { transform: none; animation: wIn 1s var(--ease) both; animation-delay: calc(var(--i) * 55ms + .15s); }
+.js [data-r].auto { opacity: 1; transform: none; animation: rIn .9s var(--ease) both; animation-delay: calc(var(--d, 0) * 80ms + .15s); }
+@keyframes wIn { from { transform: translateY(118%) rotate(5deg); } }
+@keyframes rIn { from { opacity: 0; transform: translateY(36px); } }
+
+/* Tracés qui se dessinent à l'apparition (coches, icônes d'engagement) */
+.js [data-r] .trace { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s var(--ease); transition-delay: calc(var(--d, 0) * 80ms + .25s); }
+.js [data-r].on .trace, .js [data-r].auto .trace { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .js [data-r] .trace { stroke-dashoffset: 0; } }

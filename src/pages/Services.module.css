@@ -1,0 +1,55 @@
+.hero { position: relative; padding: clamp(130px, 13vw, 190px) var(--gutter) clamp(48px, 6vw, 90px); background: radial-gradient(60vw 44vw at 88% 0, #1f4527 0, transparent 70%), var(--ink); }
+.heroGrid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.heroText h1 { max-width: 12ch; }
+.heroText :global(.lead) { margin: 26px 0 34px; }
+.heroArt { width: 100%; max-width: 560px; justify-self: end; }
+@media (max-width: 860px) {
+  .heroGrid { grid-template-columns: minmax(0, 1fr); }
+  .heroArt { justify-self: center; max-width: 420px; }
+}
+
+.assist :global(h2) { max-width: 14ch; }
+.qs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); margin-top: clamp(32px, 4vw, 56px); }
+.qs fieldset { border: 0; margin: 0; padding: 0; }
+.qs legend { font-size: var(--fs-h3); font-weight: 750; font-stretch: 112%; letter-spacing: -.02em; margin-bottom: 16px; padding: 0; }
+.tiles { display: grid; gap: 10px; }
+.tiles button { text-align: left; min-height: 64px; padding: 14px 22px; border-radius: 18px; border: 1.5px solid #0c110e26; background: #fff; font-size: 18px; font-weight: 600; transition: background .3s, border-color .3s, transform .4s var(--ease); color: var(--ink); }
+.tiles button:hover { border-color: var(--ink); transform: translateX(6px); }
+.tiles button[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.result { margin-top: clamp(32px, 4vw, 56px); background: var(--ink); color: #fff; border-radius: var(--r-block); padding: clamp(22px, 3vw, 44px); min-height: 140px; }
+.result :global(.lead) { color: var(--grey); }
+.result h3 { margin-bottom: 18px; }
+.result ul { margin-bottom: 26px; }
+.result li a { display: grid; grid-template-columns: minmax(0, 1fr) auto 22px; gap: 6px 18px; align-items: center; padding: 14px 0; border-top: 1px solid #ffffff22; text-decoration: none; transition: color .3s, padding .5s var(--ease); }
+.result li a:hover { color: var(--lime); padding-left: 10px; }
+.result li b { font-size: 20px; font-weight: 650; }
+.result li span { color: var(--grey); font-size: 15px; }
+.result li svg { width: 18px; }
+@media (max-width: 760px) { .qs { grid-template-columns: minmax(0, 1fr); } .result li a { grid-template-columns: minmax(0, 1fr) 22px; } .result li span { grid-row: 2; } .result li svg { grid-area: 1 / 2 / 3; } }
+
+.chap { position: relative; }
+.chapGrid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); }
+.chapGrid h2 { max-width: 12ch; }
+.chapLead { margin: 22px 0 clamp(28px, 4vw, 52px); }
+.list li { border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.list li:last-child { border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.list a { display: grid; grid-template-columns: minmax(0, 1fr) 26px; gap: 6px 18px; padding: clamp(18px, 2vw, 28px) 0; text-decoration: none; transition: padding .5s var(--ease); }
+.list a:hover, .list a:focus-visible { padding-left: 12px; }
+.list b { font-size: clamp(22px, 2.2vw, 32px); font-weight: 700; font-stretch: 112%; letter-spacing: -.025em; line-height: 1.12; }
+.list span { grid-column: 1; max-width: 52ch; opacity: .8; }
+.list small { grid-column: 1; font-size: 15px; font-weight: 650; }
+.list svg { grid-area: 1 / 2; width: 24px; height: 24px; align-self: center; transition: transform .5s var(--ease); }
+.list a:hover svg { transform: translateX(5px); }
+:global(.bg-ink2) .list small, :global(.bg-deep) .list small { color: var(--lime); }
+:global(.bg-white) .list small { color: #3f6414; }
+.sceneCol { position: relative; }
+.sceneBox { position: sticky; top: 18vh; max-width: 480px; margin-left: auto; }
+@media (max-width: 860px) {
+  .chapGrid { grid-template-columns: minmax(0, 1fr); }
+  .sceneCol { order: -1; }
+  .sceneBox { position: static; max-width: 340px; margin: 0 auto; }
+}
+
+.catTitle { margin-bottom: clamp(28px, 4vw, 48px); }
+.tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 300px); gap: 20px; align-items: center; margin-bottom: clamp(28px, 4vw, 56px); }
+@media (max-width: 760px) { .tools { grid-template-columns: minmax(0, 1fr); } }

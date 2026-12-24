@@ -1,0 +1,9 @@
+.nav { display: flex; gap: clamp(14px, 2.2vw, 34px); }
+.a { font-size: 16px; font-weight: 550; text-decoration: none; padding: 12px 0; position: relative; }
+.a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 7px; height: 2px; background: var(--lime); transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
+.a:hover::after, .a[aria-current]::after { transform: none; transform-origin: left; }
+@media (max-width: 860px) {
+  .nav { position: fixed; inset: 0; height: 100dvh; background: var(--ink); flex-direction: column; justify-content: center; gap: 4px; padding: var(--gutter); clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .7s var(--ease-io), visibility 0s .7s; }
+  .a { font-size: clamp(34px, 10vw, 52px); font-weight: 750; font-stretch: 112%; letter-spacing: -.03em; line-height: 1.1; align-self: flex-start; }
+  .open { clip-path: inset(0); visibility: visible; transition: clip-path .7s var(--ease-io); }
+}

@@ -1,0 +1,15 @@
+.map { width: 100%; height: auto; }
+.base circle { fill: #2f4a35; }
+.lit circle { fill: #2f4a35; transition: fill .6s var(--ease); transition-delay: calc(var(--k) * 260ms + .2s); }
+:global(.on).map .lit circle, .map:global(.on) .lit circle { fill: var(--lime); }
+.arc { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--ease); transition-delay: calc(var(--k) * 260ms + .9s); }
+.map:global(.on) .arc { stroke-dashoffset: 0; }
+.end { fill: #fff; opacity: 0; transition: opacity .4s; transition-delay: calc(var(--k) * 260ms + 2.1s); }
+.map:global(.on) .end { opacity: 1; }
+.lbv { fill: #fff; }
+.ping { fill: none; stroke: #fff; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ping 2.4s var(--ease) infinite; }
+@keyframes ping { from { transform: scale(1); opacity: .9; } to { transform: scale(3.4); opacity: 0; } }
+.name { fill: #fff; font-size: 26px; font-weight: 650; }
+/* La carte reste visible sans animation (data-r sans translation ici). */
+.map:global([data-r]) { opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) { .lit circle { fill: var(--lime); } .arc { stroke-dashoffset: 0; } .end { opacity: 1; } }

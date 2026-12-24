@@ -1,0 +1,4 @@
+.wipe { position: fixed; inset: 0; z-index: 80; background: var(--lime); color: var(--ink); display: grid; place-items: center; transform: translateY(101%); visibility: hidden; }
+.mark { width: min(26vw, 170px); height: auto; aspect-ratio: 124 / 144; fill: currentColor; }
+.go { visibility: visible; animation: wp 1.1s var(--ease-io); }
+@keyframes wp { 0% { transform: translateY(101%); } 42%, 58% { transform: none; } 100% { transform: translateY(-101%); } }

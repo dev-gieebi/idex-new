@@ -1,0 +1,5 @@
+.st { display: flex; align-items: center; gap: 9px; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #b9c1b9; flex: none; }
+.o { background: var(--lime); animation: pu 2s infinite; }
+@keyframes pu { 0% { box-shadow: 0 0 0 0 #8cc53a88; } 100% { box-shadow: 0 0 0 14px #8cc53a00; } }
+:global(.bg-lime) .dot { background: #5d7a3a; } :global(.bg-lime) .o { background: var(--ink); animation: none; box-shadow: 0 0 0 4px #0c110e22; }

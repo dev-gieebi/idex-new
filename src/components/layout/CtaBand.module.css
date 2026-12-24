@@ -1,0 +1,6 @@
+.cta { background: var(--lime); color: var(--ink); position: relative; overflow: hidden; }
+.in { position: relative; display: flex; flex-wrap: wrap; gap: 36px; justify-content: space-between; align-items: end; }
+.in h2 { font-size: clamp(40px, 7.4vw, 116px); max-width: 9.5ch; }
+.btn { min-height: 68px; padding: 0 36px; font-size: 19px; }
+.mark { position: absolute; right: -4vw; top: -10%; height: 130%; width: auto; aspect-ratio: 124 / 144; fill: var(--lime-2); }
+.cta :focus-visible { outline-color: var(--ink); }
